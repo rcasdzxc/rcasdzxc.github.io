@@ -6,45 +6,91 @@
 
 <section id="en" lang="en">
 <h1>Wi-Fi Scan Privacy Policy</h1>
-<p>Effective: 2026-12-21</p>
+<p>Effective: 2026-12-26</p>
+<p>This policy applies to the Wi-Fi Scan app (com.mysticsoft.scanwifimk) by Mystic Soft, distributed on Google Play.</p>
 
-<h2>What we collect</h2>
-<p>Wi-Fi Scan has no accounts. The developer does not collect your name, email, contacts or location. The app does not use analytics tools.</p>
-
-<h2>Processed on your device only</h2>
+<h2>Summary</h2>
 <ul>
-<li><b>Wi-Fi scan results</b> (network names, router addresses, signal strength, channels) and the <b>list of devices on your network</b> are processed only on your device and are never sent to the developer.</li>
-<li><b>Location:</b> Android requires location permission to scan for Wi-Fi networks. The app does not use, store or send your location.</li>
-<li>Device nicknames, floor plans, speed test history and settings are stored only on your device. Uninstalling the app removes them.</li>
-<li>Wi-Fi passwords you type to create a Wi-Fi QR code are used only to draw the code and are not stored.</li>
+<li>Wi-Fi Scan has no accounts and no separate analytics tools. The app does not send your name, email, contacts or location to the developer.</li>
+<li>The app does not send Wi-Fi scan results, your device list or any other information to the developer. Earlier versions could send equipment information; see "Earlier versions".</li>
+<li>The free version shows Google AdMob ads, and Google receives the information described under "Advertising".</li>
+</ul>
+
+<h2>Processed on your device</h2>
+<ul>
+<li><b>Wi-Fi scan results</b> (network names, router addresses, signal strength, channels) and the <b>list of devices on your network</b> are processed on your device and are not sent to the developer.</li>
+<li><b>Location:</b> Android requires location permission to scan for Wi-Fi networks. The app does not read, store or send your location.</li>
+<li><b>Floor plan photo:</b> the app opens only the picture you choose and keeps a copy in its private storage to draw the signal map. It is not uploaded.</li>
+<li><b>Wi-Fi password:</b> a password you type to create a Wi-Fi QR code is used only to draw the code. The app does not save it as text. If you tap Share, the QR image is saved as a picture, and anyone who has that picture can read the password from it. A password you type to connect to a Wi-Fi network is only passed to Android and is not saved by the app.</li>
 </ul>
 
 <h2>Network connections the app makes</h2>
 <ul>
-<li><b>Local network:</b> to find devices on your Wi-Fi, the app contacts addresses on your own local network (for example, checking common ports and reading the names devices announce). This traffic stays inside your network.</li>
-<li><b>Internet check:</b> the app briefly connects to well-known servers (such as 1.1.1.1 and Google) to check whether the internet works. The Wi-Fi checkup tool also briefly connects to popular websites to see if they can be reached.</li>
-<li><b>Speed test:</b> runs only when you start it, using Cloudflare's speed test servers (speed.cloudflare.com). Your IP address is visible to Cloudflare, as with any website.</li>
-<li><b>Shared device list:</b> about once a day the app downloads a list of known device types to recognise devices better. No information about you is sent to download it.</li>
+<li><b>Local network:</b> to find devices on your Wi-Fi, the app contacts addresses on your own network (for example, checking common ports and reading the names devices announce). To look up a device's name, it may also ask the DNS server your network uses about that device's internal address (such as 192.168.0.5).</li>
+<li><b>Internet check:</b> the app briefly connects to 1.1.1.1 (Cloudflare) and Google about once a minute while in use to check whether the internet works. The Wi-Fi checkup tool also briefly connects to popular websites to see if they can be reached. The site list is chosen on your device from your SIM country or system region.</li>
+<li><b>Speed test:</b> runs only when you start it, using Cloudflare's speed test servers (speed.cloudflare.com).</li>
+<li><b>Shared device list:</b> about once a day the app downloads a list of known device types from GitHub (raw.githubusercontent.com). Everyone downloads the same file, and nothing about your devices is sent.</li>
+<li><b>Update check:</b> new versions are checked through Google Play.</li>
 </ul>
+<p>As with any website, the services above receive your IP address and basic connection details, and handle them under their own policies: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://policies.google.com/privacy">Google</a>.</p>
 
-<h2>Collect new device info (optional)</h2>
-<p>When this setting is on (you can turn it off in Settings at any time), and the device finder sees a device the app doesn't recognise, the app sends only equipment information about that device to the developer's collection server: open port numbers, announced service types, maker and model names, and web server or remote-access software names. <b>IP addresses, Wi-Fi names, router addresses, device names and location are never sent.</b> The same information is sent only once, on the next launch, and only over unmetered Wi-Fi. Anything not sent is deleted after 30 days, and turning the setting off deletes it immediately. The collected data is used only to improve device recognition and cannot identify you.</p>
+<h2>Earlier versions</h2>
+<p>Versions before 0.1.10 had a setting called "Collect new device info", which was on when the app was first installed and could be turned off. When the device finder saw a device the app didn't recognise, it sent the developer equipment information about that device: open port numbers, announced service types, maker and model names, software names, the app's guess at the device type, and the app version. The app did not add IP addresses, Wi-Fi names, router addresses, device names, location, or any identifier for you or your phone. Maker, model and software names were sent as the device announced them, so any text someone had typed into those fields on the device may have been included. The information was received through Google Apps Script and Google Sheets, and Google received your IP address when the app connected.</p>
+<p>This feature was removed in version 0.1.10. The first time you open the app after updating, any information still waiting to be sent is deleted from your device. If you use an earlier version, please update, or turn the setting off in the app's settings.</p>
 
-<h2>Third-party services</h2>
+<h2>Advertising (Google AdMob)</h2>
+<p>The free version shows a bottom banner ad and an optional rewarded ad that you can choose to watch to unlock Advanced view. For advertising, analytics and fraud prevention, the Google ad component in the app sends Google:</p>
 <ul>
-<li><b>Purchases:</b> payments are handled by Google Play billing. The app never receives your payment details; it only checks whether the purchase was made.</li>
-<li><b>Advertising (Google AdMob):</b> the free version shows a bottom banner ad and an optional rewarded ad that you can choose to watch to unlock Advanced view. Google AdMob may collect and use your IP address, approximate location derived from the IP address, device and app information, and ad interactions to show ads, measure them and prevent fraud. The app does not request the advertising ID permission. The developer does not receive this data. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</li>
+<li>your IP address, which may be used to estimate your general location</li>
+<li>app interactions, such as launches, taps and video views</li>
+<li>diagnostic information, such as crash logs and performance</li>
+<li>identifiers, such as the app set ID and, where applicable, identifiers related to accounts signed in on the device</li>
 </ul>
+<p>The app does not request the advertising ID permission. Wi-Fi names, scan results and your device list are not given to the ad component. The developer does not receive the information Google collects from individual users. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</p>
 
 <h2>Your choices about ads</h2>
 <ul>
 <li><b>Users in the EEA, the UK and Switzerland:</b> the app asks for your consent before personalised ads are shown. You can choose "Consent", "Do not consent" or manage options. If you do not consent, only non-personalised (limited) ads are shown. You can change your choice at any time in <b>Settings &rarr; Ad privacy settings</b> in the app.</li>
 <li><b>Users in US states with privacy laws</b> (such as California, Virginia, Colorado, Connecticut and Utah): you can opt out of the sale or sharing of your personal information for ads by choosing "Don't sell or share my data" in <b>Settings &rarr; Ad privacy settings</b> in the app.</li>
-<li>Buying "Remove ads" removes all ads, and no ad data is collected after that.</li>
+<li><b>Buying "Remove ads"</b> removes all ads. From the next launch after the purchase is confirmed, the app no longer requests ads. After reinstalling the app or moving to a new device, ads may be requested until your purchase is confirmed again.</li>
+</ul>
+
+<h2>Purchases</h2>
+<p>Payments are handled by Google Play billing. The app never receives your payment details; it only checks whether the purchase was made.</p>
+
+<h2>When you share information</h2>
+<p>The app passes the following to other apps, or saves it outside the app, only when you choose it:</p>
+<ul>
+<li><b>Ask an AI:</b> passes the text shown on screen (phone model and Android version, connection and signal values, router maker, number of nearby networks, internet check and last speed test results) to the AI app you pick, or copies it to the clipboard. Wi-Fi names and addresses are masked, and you can review the text before sending. What the AI app does with it is governed by that app's own privacy policy.</li>
+<li><b>Share a graph, signal map or Wi-Fi QR code:</b> saves an image to Pictures/WifiScan and passes it to the app you pick. Graph images can show nearby Wi-Fi names, and QR images contain the Wi-Fi password.</li>
+</ul>
+
+<h2>How information is protected</h2>
+<ul>
+<li>Records are kept in the app's private storage, which other apps cannot read, and are excluded from Android's cloud backup. If you move to a new phone with Android's device-to-device transfer, they may be copied to that phone.</li>
+<li>Ad data is sent over encrypted connections (HTTPS/TLS), and the shared device list is downloaded over one.</li>
+<li>The developer does not sell personal or sensitive information.</li>
+</ul>
+
+<h2>Retention and deletion</h2>
+<ul>
+<li><b>On your device:</b> speed test history (the latest 50 results), remembered device details (about 14 days), the device list used for new-device alerts (about 60 days), and nicknames, floor plans, names of networks you have connected to and settings (until you change or delete them). Uninstalling the app or clearing its storage removes all of these.</li>
+<li><b>Images you shared</b> stay in Pictures/WifiScan after the app is uninstalled, until you delete them.</li>
+<li><b>Equipment information received from earlier versions</b> is kept as one entry per type of equipment, with a count and the first and last dates and times. It is used only to improve device recognition, kept while it is needed for that, and deleted when it is no longer needed. Because the app added nothing that links an entry to you or your phone, we have no way to tell which entries came from your phone. If you have a question or request about it, contact us at the address below.</li>
+<li>Information handled by Google, Cloudflare and GitHub is kept under their own policies.</li>
 </ul>
 
 <h2>Permissions</h2>
-<p>Location and nearby Wi-Fi devices (required by Android for Wi-Fi scanning), Wi-Fi and network state (reading your connection), multicast (finding devices that announce themselves on your network), internet (internet check, speed test, ads), notifications (the optional new-device alert), and billing (the optional purchase).</p>
+<ul>
+<li>Location and nearby Wi-Fi devices: required by Android for Wi-Fi scanning</li>
+<li>Wi-Fi and network state: reading your connection, refreshing scans and connecting to a network you choose</li>
+<li>Multicast: finding devices that announce themselves on your network</li>
+<li>Internet: the connections described above</li>
+<li>Notifications (optional): new-device alerts</li>
+<li>Billing: the optional purchase</li>
+<li>Keep awake and foreground service: included by the Android component that schedules the hourly new-device check, which runs only if you turn it on</li>
+</ul>
+<p>You can turn off location, nearby devices and notifications in Android Settings at any time.</p>
 
 <h2>Children</h2>
 <p>The app is not directed to children and does not knowingly collect personal information from children.</p>
@@ -53,52 +99,99 @@
 <p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
 
 <h2>Contact</h2>
-<p>mysticadevapp@gmail.com</p>
+<p>Mystic Soft (developer of Wi-Fi Scan)<br>Privacy questions: mysticadevapp@gmail.com</p>
+<p>If you email us, we use your email address and message only to handle your request.</p>
 </section>
 
 <hr>
 
 <section id="ko" lang="ko">
 <h1>와이파이 스캔 개인정보처리방침</h1>
-<p>시행일: 2026-12-21</p>
+<p>시행일: 2026-12-26</p>
+<p>이 방침은 Mystic Soft가 Google Play에서 배포하는 와이파이 스캔 앱(com.mysticsoft.scanwifimk)에 적용됩니다.</p>
 
-<h2>수집하는 정보</h2>
-<p>와이파이 스캔은 계정 가입이 없습니다. 개발자는 이름, 이메일, 연락처, 위치 정보를 수집하지 않으며, 분석 도구를 사용하지 않습니다.</p>
-
-<h2>기기 안에서만 처리되는 정보</h2>
+<h2>요약</h2>
 <ul>
-<li><b>와이파이 검색 결과</b>(와이파이 이름, 공유기 주소, 신호 세기, 채널)와 <b>내 와이파이에 연결된 기기 목록</b>은 기기 안에서만 처리하며 개발자에게 보내지 않습니다.</li>
-<li><b>위치:</b> 안드로이드는 와이파이 검색에 위치 권한을 요구합니다. 앱은 위치를 사용하거나 저장하거나 보내지 않습니다.</li>
-<li>기기 별명, 평면도, 속도 측정 기록, 설정은 기기에만 저장되며 앱을 삭제하면 함께 지워집니다.</li>
-<li>와이파이 QR을 만들 때 입력한 비밀번호는 QR을 그리는 데만 쓰고 저장하지 않습니다.</li>
+<li>와이파이 스캔에는 계정 가입과 별도의 분석 도구가 없습니다. 앱은 이름, 이메일, 연락처, 위치를 개발자에게 보내지 않습니다.</li>
+<li>앱은 와이파이 검색 결과, 기기 목록, 그 밖의 정보를 개발자에게 보내지 않습니다. 이전 버전은 장비 정보를 보낼 수 있었으며, 아래 "이전 버전"에 설명되어 있습니다.</li>
+<li>무료 버전에는 Google AdMob 광고가 나오며, Google이 아래 "광고"에 적힌 정보를 받습니다.</li>
+</ul>
+
+<h2>기기 안에서 처리되는 정보</h2>
+<ul>
+<li><b>와이파이 검색 결과</b>(와이파이 이름, 공유기 주소, 신호 세기, 채널)와 <b>내 와이파이에 연결된 기기 목록</b>은 기기 안에서 처리하며 개발자에게 보내지 않습니다.</li>
+<li><b>위치:</b> 안드로이드는 와이파이 검색에 위치 권한을 요구합니다. 앱은 위치를 읽거나 저장하거나 보내지 않습니다.</li>
+<li><b>평면도 사진:</b> 사용자가 고른 사진만 열며, 신호 지도를 그리기 위해 앱 전용 공간에 복사해 둡니다. 다른 곳에 올리지 않습니다.</li>
+<li><b>와이파이 비밀번호:</b> 와이파이 QR을 만들 때 입력한 비밀번호는 QR을 그리는 데만 쓰며 글자로 저장하지 않습니다. 공유를 누르면 QR 그림이 사진으로 저장되고, 그 그림을 가진 사람은 비밀번호를 읽을 수 있습니다. 와이파이에 연결할 때 입력한 비밀번호는 안드로이드에 넘기기만 하고 앱에 저장하지 않습니다.</li>
 </ul>
 
 <h2>앱이 하는 통신</h2>
 <ul>
-<li><b>내부 네트워크:</b> 와이파이에 연결된 기기를 찾기 위해 사용자의 내부 네트워크 주소에 접속합니다(자주 쓰는 포트 확인, 기기가 알리는 이름 읽기 등). 이 통신은 사용자의 네트워크 밖으로 나가지 않습니다.</li>
-<li><b>인터넷 확인:</b> 인터넷이 되는지 확인하려고 잘 알려진 서버(1.1.1.1, 구글 등)에 짧게 접속합니다. 와이파이 점검 도구는 자주 쓰는 웹사이트에 접속되는지도 짧게 확인합니다.</li>
-<li><b>속도 측정:</b> 사용자가 시작할 때만 Cloudflare 속도 측정 서버(speed.cloudflare.com)를 사용합니다. 일반 웹사이트와 마찬가지로 IP 주소가 Cloudflare에 보입니다.</li>
-<li><b>공용 장비 목록:</b> 기기를 더 잘 알아보도록 하루 한 번 정도 장비 종류 목록을 내려받습니다. 내려받을 때 사용자에 관한 정보는 보내지 않습니다.</li>
+<li><b>내부 네트워크:</b> 와이파이에 연결된 기기를 찾기 위해 사용자의 내부 네트워크 주소에 접속합니다(자주 쓰는 포트 확인, 기기가 알리는 이름 읽기 등). 기기 이름을 찾을 때는 사용 중인 네트워크의 DNS 서버에 그 기기의 내부 주소(예: 192.168.0.5)를 물어볼 수 있습니다.</li>
+<li><b>인터넷 확인:</b> 앱을 쓰는 동안 1분에 한 번쯤 1.1.1.1(Cloudflare)과 Google에 짧게 접속해 인터넷이 되는지 확인합니다. 와이파이 점검 도구는 자주 쓰는 웹사이트에 접속되는지도 짧게 확인합니다. 확인할 사이트 목록은 유심의 국가나 시스템 지역을 보고 기기 안에서 고릅니다.</li>
+<li><b>속도 측정:</b> 사용자가 시작할 때만 Cloudflare 속도 측정 서버(speed.cloudflare.com)를 사용합니다.</li>
+<li><b>공용 장비 목록:</b> 하루 한 번쯤 GitHub(raw.githubusercontent.com)에서 장비 종류 목록을 내려받습니다. 모든 사용자가 같은 파일을 받으며, 사용자의 기기에 관한 정보는 보내지 않습니다.</li>
+<li><b>새 버전 확인:</b> Google Play를 통해 새 버전이 있는지 확인합니다.</li>
 </ul>
+<p>다른 웹사이트에 접속할 때와 마찬가지로 위 서비스에는 IP 주소와 기본 접속 정보가 전달되며, 각 회사의 방침에 따라 처리됩니다: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://policies.google.com/privacy?hl=ko">Google</a>.</p>
 
-<h2>새 장비 정보 모으기 (선택)</h2>
-<p>이 설정이 켜져 있으면(설정에서 언제든 끌 수 있습니다), 기기 찾기에서 앱이 모르는 장비가 나왔을 때 그 장비의 장비 정보만 개발자의 수집 서버로 보냅니다. 보내는 것은 열린 포트 번호, 장비가 알린 서비스 종류, 제조사·모델명, 웹 서버·원격 접속 프로그램 이름입니다. <b>IP 주소, 와이파이 이름, 공유기 주소, 기기 이름, 위치는 보내지 않습니다.</b> 같은 정보는 한 번만, 다음 실행 때 요금이 나가지 않는 와이파이에서만 보내며, 보내지 못한 것은 30일 뒤 지우고 설정을 끄면 바로 지웁니다. 모은 정보는 장비 인식을 좋게 하는 데만 쓰며 사용자를 알아볼 수 없습니다.</p>
+<h2>이전 버전</h2>
+<p>0.1.10보다 앞선 버전에는 "새 장비 정보 모으기" 설정이 있었습니다. 앱을 처음 설치하면 켜져 있었고 끌 수 있었습니다. 기기 찾기에서 앱이 알아보지 못한 장비가 나오면 그 장비의 정보를 개발자에게 보냈습니다. 보낸 것은 열린 포트 번호, 장비가 알린 서비스 종류, 제조사·모델명, 프로그램 이름, 앱이 추정한 장비 종류, 앱 버전입니다. IP 주소, 와이파이 이름, 공유기 주소, 기기 이름, 위치, 사용자나 휴대전화를 알아볼 수 있는 식별자는 앱이 넣지 않았습니다. 제조사·모델·프로그램 이름은 장비가 알린 글자를 그대로 보냈으므로, 누군가 장비의 그 칸에 직접 적어 둔 글이 있으면 함께 갔을 수 있습니다. 이 정보는 Google Apps Script와 Google Sheets로 받았으며, 앱이 접속할 때 Google에는 IP 주소가 전달되었습니다.</p>
+<p>이 기능은 0.1.10 버전에서 없앴습니다. 업데이트한 뒤 앱을 처음 열면 기기에서 보내기를 기다리던 정보도 지워집니다. 이전 버전을 쓰고 있다면 업데이트하거나 앱 설정에서 이 기능을 꺼 주십시오.</p>
 
-<h2>외부 서비스</h2>
+<h2>광고(Google AdMob)</h2>
+<p>무료 버전에는 하단 배너 광고와, 고급 보기를 열기 위해 사용자가 골라서 보는 보상형 광고가 있습니다. 앱에 들어 있는 Google 광고 구성 요소는 광고, 분석, 부정 사용 방지를 위해 다음 정보를 Google에 보냅니다.</p>
 <ul>
-<li><b>결제:</b> 결제는 Google Play 결제 시스템이 처리하며, 앱은 결제 카드 정보를 받지 않습니다. 앱은 구매 여부만 확인합니다.</li>
-<li><b>광고(Google AdMob):</b> 무료 버전에는 하단 배너 광고와, 고급 보기를 열기 위해 사용자가 골라서 보는 보상형 광고가 있습니다. Google AdMob은 광고 표시, 광고 성과 측정, 부정 사용 방지를 위해 IP 주소, IP 주소로 추정한 대략적 위치, 기기 및 앱 정보, 광고 이용 기록을 수집하고 사용할 수 있습니다. 앱은 광고 ID 권한을 요청하지 않습니다. 개발자는 이 정보를 받지 않습니다. 자세한 내용은 <a href="https://policies.google.com/technologies/partner-sites">Google의 정보 사용 방식</a>을 참고하세요.</li>
+<li>IP 주소(대략적인 위치를 추정하는 데 쓰일 수 있음)</li>
+<li>앱 실행, 누르기, 동영상 시청 같은 앱 사용 정보</li>
+<li>오류 기록과 성능 같은 진단 정보</li>
+<li>앱 세트 ID와, 경우에 따라 기기에 로그인된 계정과 관련된 식별자</li>
 </ul>
+<p>앱은 광고 ID 권한을 요청하지 않습니다. 와이파이 이름, 검색 결과, 기기 목록은 광고 구성 요소에 넘기지 않습니다. Google이 개별 사용자에게서 수집한 정보를 개발자가 받지는 않습니다. 자세한 내용은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google 서비스를 사용하는 앱의 정보를 Google이 사용하는 방법</a>에서 볼 수 있습니다.</p>
 
 <h2>광고 관련 선택</h2>
 <ul>
 <li><b>유럽경제지역(EEA), 영국, 스위스 사용자:</b> 맞춤 광고를 보여주기 전에 앱이 동의를 요청합니다. "동의", "동의 안 함", 옵션 관리 중에서 고를 수 있으며, 동의하지 않으면 맞춤이 아닌 제한된 광고만 표시됩니다. 앱의 <b>설정 &rarr; 광고 개인정보 설정</b>에서 언제든 선택을 바꿀 수 있습니다.</li>
 <li><b>개인정보 관련 법이 있는 미국 주</b>(캘리포니아, 버지니아, 콜로라도, 코네티컷, 유타 등)<b>의 사용자:</b> 앱의 <b>설정 &rarr; 광고 개인정보 설정</b>에서 "Don't sell or share my data"를 골라 광고 목적의 개인정보 판매·공유를 거부할 수 있습니다.</li>
-<li>"광고 없애기"를 구매하면 모든 광고가 사라지며, 그 뒤로는 광고 관련 정보가 수집되지 않습니다.</li>
+<li><b>"광고 제거"를 구매</b>하면 모든 광고가 사라집니다. 구매가 확인된 뒤 다음 실행부터는 앱이 광고를 요청하지 않습니다. 앱을 다시 설치하거나 새 기기로 옮긴 뒤에는 구매가 다시 확인될 때까지 광고를 요청할 수 있습니다.</li>
+</ul>
+
+<h2>결제</h2>
+<p>결제는 Google Play 결제 시스템이 처리하며, 앱은 결제 카드 정보를 받지 않습니다. 앱은 구매 여부만 확인합니다.</p>
+
+<h2>직접 공유하는 정보</h2>
+<p>아래 정보는 사용자가 직접 골랐을 때만 다른 앱에 넘기거나 앱 밖에 저장합니다.</p>
+<ul>
+<li><b>AI에게 물어보기:</b> 화면에 보이는 글(휴대전화 모델과 안드로이드 버전, 연결·신호 값, 공유기 제조사, 주변 와이파이 개수, 인터넷 확인과 최근 속도 측정 결과)을 사용자가 고른 AI 앱에 넘기거나 클립보드에 복사합니다. 와이파이 이름과 주소는 가리며, 보내기 전에 내용을 확인할 수 있습니다. 넘겨받은 글은 해당 AI 앱의 개인정보처리방침에 따라 처리됩니다.</li>
+<li><b>그래프, 신호 지도, 와이파이 QR 공유:</b> 그림을 Pictures/WifiScan 폴더에 저장하고 사용자가 고른 앱에 넘깁니다. 그래프 그림에는 주변 와이파이 이름이 보일 수 있고, QR 그림에는 와이파이 비밀번호가 들어 있습니다.</li>
+</ul>
+
+<h2>정보 보호 방법</h2>
+<ul>
+<li>기록은 다른 앱이 읽을 수 없는 앱 전용 공간에 저장하며, 안드로이드 클라우드 백업에서 제외합니다. 안드로이드의 기기 간 데이터 옮기기로 새 휴대전화로 바꾸면 그 휴대전화로 복사될 수 있습니다.</li>
+<li>광고 정보는 암호화된 연결(HTTPS/TLS)로 보내며, 공용 장비 목록도 암호화된 연결로 내려받습니다.</li>
+<li>개발자는 개인정보와 민감한 정보를 판매하지 않습니다.</li>
+</ul>
+
+<h2>보관과 삭제</h2>
+<ul>
+<li><b>기기에 있는 정보:</b> 속도 측정 기록(최근 50개), 지난 검색에서 확인한 기기 정보(14일쯤), 새 기기 알림에 쓰는 기기 목록(60일쯤), 기기 별명·평면도·연결했던 와이파이 이름·설정(바꾸거나 지울 때까지)입니다. 앱을 삭제하거나 앱의 저장공간을 지우면 모두 지워집니다.</li>
+<li><b>공유한 그림</b>은 앱을 삭제해도 Pictures/WifiScan 폴더에 남으며 직접 지워야 합니다.</li>
+<li><b>이전 버전에서 받은 장비 정보</b>는 같은 장비끼리 하나로 합쳐 횟수, 처음 받은 때, 마지막으로 받은 때와 함께 보관합니다. 장비 인식을 좋게 하는 데만 쓰고, 그 일에 필요한 동안 보관하며, 필요 없어지면 삭제합니다. 앱이 사용자나 휴대전화와 연결되는 정보를 넣지 않았으므로 어느 휴대전화에서 보낸 것인지 구별할 방법이 없습니다. 이 정보에 관한 문의나 요청은 아래 주소로 보내 주십시오.</li>
+<li>Google, Cloudflare, GitHub가 처리하는 정보는 각 회사의 방침에 따라 보관됩니다.</li>
 </ul>
 
 <h2>권한</h2>
-<p>위치와 주변 와이파이 기기(안드로이드가 와이파이 검색에 요구), 와이파이·네트워크 상태(연결 정보 읽기), 멀티캐스트(스스로 이름을 알리는 기기 찾기), 인터넷(인터넷 확인, 속도 측정, 광고), 알림(선택 기능인 새 기기 알림), 결제(선택 구매)에 사용합니다.</p>
+<ul>
+<li>위치, 주변 와이파이 기기: 안드로이드가 와이파이 검색에 요구합니다.</li>
+<li>와이파이·네트워크 상태: 연결 정보 읽기, 다시 검색하기, 사용자가 고른 와이파이에 연결하기</li>
+<li>멀티캐스트: 스스로 이름을 알리는 기기 찾기</li>
+<li>인터넷: 위에 적은 통신</li>
+<li>알림(선택): 새 기기 알림</li>
+<li>결제: 선택 구매</li>
+<li>절전 방지, 포그라운드 서비스: 한 시간마다 새 기기를 확인하는 안드로이드 구성 요소에 포함된 권한이며, 새 기기 알림을 켰을 때만 확인합니다.</li>
+</ul>
+<p>위치, 주변 기기, 알림 권한은 안드로이드 설정에서 언제든 끌 수 있습니다.</p>
 
 <h2>어린이</h2>
 <p>본 앱은 어린이를 대상으로 하지 않으며, 어린이의 개인정보를 알면서 수집하지 않습니다.</p>
@@ -107,6 +200,7 @@
 <p>이 방침이 바뀌면 새 시행일과 함께 이 페이지에 게시합니다.</p>
 
 <h2>문의</h2>
-<p>mysticadevapp@gmail.com</p>
+<p>Mystic Soft (와이파이 스캔 개발자)<br>개인정보 문의: mysticadevapp@gmail.com</p>
+<p>문의 메일을 보내시면 이메일 주소와 내용은 문의를 처리하는 데만 씁니다.</p>
 </section>
 </body></html>
