@@ -1,8 +1,346 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>Mystic Soft</title></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mystic Soft</title>
+<meta name="description" content="Android apps that show what's inside your phone.">
+<meta name="theme-color" content="#DCEBFF">
+<meta property="og:title" content="Mystic Soft">
+<meta property="og:description" content="Apps that show what's inside your phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rcasdzxc.github.io/">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="preload" href="assets/head.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Head;src:url(assets/head.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Body;src:url(assets/body.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --sky:#DCEBFF;--ink:#15213B;--teal:#12C2B0;--blue:#2F6BFF;--yellow:#FFCE3A;--pink:#F8D7E2;
+  --green:#17695B;--paper:#F7F1E3;--night:#2E2140;--deep:#1B1328;--gold:#FFC62E;
+  --pad:clamp(20px,5vw,72px);--wide:1180px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.65 Body,"Segoe UI","Malgun Gothic",sans-serif;color:var(--ink);background:var(--deep);word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
+h1,h2,.brand{font-family:Head,Body,"Malgun Gothic",sans-serif;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+.in{max-width:var(--wide);margin:0 auto;padding:0 var(--pad);position:relative}
+.nb{white-space:nowrap}
+h1,h2{letter-spacing:-.035em;word-spacing:.06em}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:20;background:#fff;padding:8px 14px}
+
+/* 첫 화면 */
+.sky{background:var(--sky);position:relative;height:min(100svh,860px);min-height:640px;overflow:hidden}
+header{display:flex;align-items:center;gap:28px;padding-top:22px;position:relative;z-index:3}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;text-decoration:none;margin-right:auto}
+.brand svg{width:34px;height:34px}
+nav{display:flex;gap:26px;font-weight:600;font-size:16px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.say{position:relative;z-index:2;padding-top:clamp(44px,9vh,92px);pointer-events:none}
+h1{font-size:clamp(42px,7vw,88px);line-height:1.1;max-width:11em}
+.say p{font-size:clamp(17px,1.5vw,20px);max-width:34em;margin-top:22px;color:#33425F}
+#pit{position:absolute;inset:0;z-index:1}
+.ball{position:absolute;left:0;top:0;border-radius:50%;will-change:transform;touch-action:pan-y;user-select:none;-webkit-user-drag:none;background-size:cover;background-position:center;box-shadow:inset 0 -.5em 1em rgba(10,20,60,.16)}
+a.ball{cursor:grab;z-index:1}a.ball:active{cursor:grabbing}
+a.ball:focus-visible{outline-color:var(--ink);border-radius:50%}
+html:not(.js) #pit{inset:auto 0 60px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+html:not(.js) .ball{position:static;width:84px;height:84px}html:not(.js) i.ball{display:none}
+
+/* 지층 */
+.layer{position:relative;overflow-x:clip;background:var(--c);color:var(--t)}
+.edge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(26px,4.4vw,64px);fill:var(--c);display:block;z-index:2;pointer-events:none}
+.layer>.in{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,6vw,96px);align-items:center;min-height:640px}
+.txt{padding:88px 0 124px}
+.flip .txt{order:2}
+.name{display:flex;align-items:center;gap:13px;font-weight:700;font-size:18px;margin-bottom:22px}
+.name img,.name svg{width:46px;height:46px;border-radius:12px}
+h2{font-size:clamp(31px,4.1vw,52px);line-height:1.17;max-width:12em}
+.say p,.lead,.base p,.txt li{text-wrap:pretty}
+.lead{margin-top:18px;font-size:18px;max-width:29em}
+.txt ul{list-style:none;padding:0;margin:28px 0 0;max-width:32em}
+.txt li{padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 26%,transparent)}
+.meta{margin-top:18px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600}
+.note{margin-top:16px;font-size:13px;line-height:1.55;max-width:42em}
+.vis{align-self:stretch;position:relative;min-height:520px}
+.clip{position:absolute;inset:-40px -40px 0;overflow:hidden}
+.phone{position:absolute;width:min(300px,58%);border:9px solid #10141d;border-radius:38px;overflow:hidden;padding-top:10px;background:var(--s,#07090d);box-shadow:0 26px 60px -18px rgba(8,14,40,.5)}
+.phone img{width:100%}
+.phone.a{left:54px;top:104px;z-index:2}.phone.b{right:46px;top:196px}
+.flip .phone.a{left:auto;right:54px}.flip .phone.b{right:auto;left:46px}
+
+.wifi{--c:var(--teal);--t:#052C28}
+.batt{--c:var(--blue);--t:#fff;--s:#E9ECF2}
+.stor{--c:var(--yellow);--t:#1E1905;--s:#1A170E}
+.radio{--c:var(--pink);--t:#4A2131}
+
+/* 라디오 */
+.radio .vis{display:grid;place-items:center;align-content:center;gap:34px}
+.bloom{width:min(270px,60%);animation:turn 80s linear infinite paused}
+.dial{width:100%;max-width:470px;height:104px;position:relative;border-radius:18px;background:#FFF7F9;overflow:hidden;color:#8E4A63}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.dial i{position:absolute;top:12px;bottom:12px;width:4px;border-radius:4px;background:#D0547C;left:22%;animation:tune 15s cubic-bezier(.6,0,.3,1) infinite paused}
+.petal{position:absolute;top:-30px;width:20px;height:20px;background:#EE92B0;border-radius:100% 0 100% 0;opacity:0;animation:fall 13s linear infinite paused;pointer-events:none}
+.on .bloom,.on .dial i,.on .petal{animation-play-state:running}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes tune{0%,14%{left:22%}22%,40%{left:58%}48%,64%{left:41%}72%,90%{left:80%}100%{left:22%}}
+@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}8%,86%{opacity:.85}100%{opacity:0;transform:translate(-130px,740px) rotate(420deg)}}
+
+/* 맨 아래 */
+.base{position:relative;background:var(--deep);color:#E7DFF5}
+.base .in{padding-top:96px;padding-bottom:48px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px)}
+.base h2{font-size:clamp(26px,2.9vw,36px)}
+.base p{margin-top:14px;max-width:30em;color:#C9BEDD}
+.mail{display:inline-block;margin-top:18px;font-size:clamp(18px,1.9vw,23px);font-weight:700;color:var(--gold);overflow-wrap:anywhere}
+.pol{margin-top:72px;border-top:1px solid #44365C;padding-top:26px;display:flex;flex-wrap:wrap;gap:10px 30px;font-size:15px}
+.pol a{color:#D9CFEC}
+footer{margin-top:34px;font-size:14px;color:#A598BD}
+
+@media (max-width:820px){
+  body{font-size:16px}
+  nav{display:none}
+  .sky{height:min(100svh,760px);min-height:600px}
+  .layer>.in{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}
+  .txt{padding:64px 0 10px}.flip .txt{order:0}
+  .vis{min-height:430px;width:100%;max-width:520px;margin:0 auto}
+  .phone.a{left:var(--pad)}.phone.b{right:var(--pad)}.flip .phone.a{right:var(--pad)}.flip .phone.b{left:var(--pad)}
+  .phone{border-width:7px;border-radius:32px}
+  .phone.a{top:44px}.phone.b{top:112px}
+  .radio .vis{min-height:440px;padding-bottom:70px}
+  .two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
 <body>
-<p>Sakura Radio: <a href="/sakura-radio/privacy.html">Privacy Policy</a></p>
-<p>Wi-Fi Scan: <a href="/wifi-scan/privacy.html">Privacy Policy</a> · <a href="/wifi-scan/terms.html">Terms of Service</a></p>
-<p>Battery Scan: <a href="/battery-scan/privacy.html">Privacy Policy</a></p>
-<p>Storage Diary: <a href="/storage-diary/privacy.html">Privacy Policy</a></p>
-</body></html>
+<a class="skip" href="#apps">Skip to the apps</a>
+
+<div class="sky" id="top">
+  <div class="in">
+    <header>
+      <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><clipPath id="mc"><circle cx="32" cy="32" r="30"/></clipPath><g clip-path="url(#mc)"><path fill="#12C2B0" d="M0 0h64v64H0z"/><path fill="#2F6BFF" d="M0 21c12-6 22 5 34 1s18-6 30-1v43H0z"/><path fill="#FFCE3A" d="M0 35c10 5 20-3 31 0s22 5 33-1v30H0z"/><path fill="#2E2140" d="M0 49c13-5 21 3 33 1s20-6 31-1v15H0z"/></g></svg>Mystic Soft</a>
+      <nav><a href="#apps">Apps</a><a href="#windows">Windows</a><a href="#contact">Contact</a></nav>
+    </header>
+    <div class="say">
+      <h1>Apps that show you what’s inside your phone</h1>
+      <p>Wi-Fi, charging speed, storage: we make the invisible parts easy to see. We also make a radio app for your time off.</p>
+    </div>
+  </div>
+  <div id="pit">
+    <a class="ball" data-r="1.18" href="#wifi" aria-label="Wi-Fi Scan" style="background-image:url(assets/icon-wifi.webp)"></a>
+    <a class="ball" data-r="1.1" href="#battery" aria-label="Battery Scan" style="background-image:url(assets/icon-battery.webp)"></a>
+    <a class="ball" data-r="1.25" href="#storage" aria-label="Storage Diary" style="background-image:url(assets/icon-storage.webp)"></a>
+    <a class="ball" data-r="1.05" href="#radio" aria-label="Sakura Radio" style="background-image:url(assets/icon-radio.webp)"></a>
+    <i class="ball" data-r=".62" style="background:#FFCE3A"></i><i class="ball" data-r=".5" style="background:#12C2B0"></i><i class="ball" data-r=".72" style="background:#2F6BFF"></i><i class="ball" data-r=".44" style="background:#EE92B0"></i><i class="ball" data-r=".56" style="background:#6F4FD8"></i><i class="ball" data-r=".4" style="background:#17695B"></i><i class="ball" data-r=".5" style="background:#FFFFFF"></i><i class="ball" data-r=".36" style="background:#FFC62E"></i><i class="ball" data-r=".6" style="background:#F8D7E2"></i><i class="ball" data-r=".42" style="background:#2F6BFF"></i>
+  </div>
+</div>
+
+<main id="apps">
+<section class="layer wifi" id="wifi">
+  <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V26C140 4 260 6 400 24s250 30 390 12S1050 2 1200 20v40z"/></svg>
+  <div class="in">
+    <div class="txt">
+      <div class="name"><img src="assets/icon-wifi.webp" alt="" width="46" height="46">Wi-Fi Scan</div>
+      <h2>When the <span class="nb">Wi-Fi</span> is slow or keeps dropping</h2>
+      <p class="lead">Check your signal, nearby networks, the least crowded channel and your speed in one app.</p>
+      <ul>
+        <li>Shows where the problem is, from your device to the router to the internet.</li>
+        <li>Compares how crowded each channel is and suggests one.</li>
+        <li>Shows what your device really measured, and labels estimates as estimates.</li>
+      </ul>
+      <div class="meta"><span>Coming soon</span><a href="wifi-scan/privacy.html">Privacy policy</a><a href="wifi-scan/terms.html">Terms</a></div>
+    </div>
+    <div class="vis"><div class="clip">
+      <div class="phone a"><img src="assets/wifi-4-en.webp" width="560" height="1102" loading="lazy" alt="Example of the Wi-Fi checkup screen"></div>
+      <div class="phone b"><img src="assets/wifi-3-en.webp" width="560" height="1102" loading="lazy" alt="Example of the speed test screen"></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="layer batt flip" id="battery">
+  <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V14c120 22 230 34 370 22S640 4 800 10s260 38 400 18v32z"/></svg>
+  <div class="in">
+    <div class="txt">
+      <div class="name"><img src="assets/icon-battery.webp" alt="" width="46" height="46">Battery Scan</div>
+      <h2>When you wonder if it’s really charging</h2>
+      <p class="lead">See the watts going into your phone right now, and how the battery is doing.</p>
+      <ul>
+        <li>Watts, current, voltage and temperature, live and with a graph.</li>
+        <li>The battery health estimate improves as you use the app.</li>
+        <li>Records about every 15 minutes, even when closed, to show your last 7 days.</li>
+      </ul>
+      <div class="meta"><span>Coming soon</span><a href="battery-scan/privacy.html">Privacy policy</a></div>
+    </div>
+    <div class="vis"><div class="clip">
+      <div class="phone a"><img src="assets/battery-1-en.webp" width="560" height="1125" loading="lazy" alt="Example of the charging speed screen"></div>
+      <div class="phone b"><img src="assets/battery-3-en.webp" width="560" height="1125" loading="lazy" alt="Example of the battery status screen"></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="layer stor" id="storage">
+  <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V34C160 40 250 8 420 8s240 34 400 34S1080 12 1200 10v50z"/></svg>
+  <div class="in">
+    <div class="txt">
+      <div class="name"><img src="assets/icon-storage.webp" alt="" width="46" height="46">Storage Diary</div>
+      <h2>When your phone is full and you don’t know why</h2>
+      <p class="lead">See what’s filling up your phone, day by day, and clean it up in one place.</p>
+      <ul>
+        <li>Apps and photos become bubbles, bigger when they take more space.</li>
+        <li>One record a day shows what has grown.</li>
+        <li>Files deleted in the folder view can be restored within 7 days.</li>
+      </ul>
+      <div class="meta"><span>Coming soon</span><a href="storage-diary/privacy.html">Privacy policy</a></div>
+    </div>
+    <div class="vis"><div class="clip">
+      <div class="phone a"><img src="assets/storage-1-en.webp" width="560" height="981" loading="lazy" alt="Example of storage shown as bubbles"></div>
+      <div class="phone b"><img src="assets/storage-2-en.webp" width="560" height="981" loading="lazy" alt="Example of the storage history screen"></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="layer radio flip" id="radio">
+  <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V12c150-8 260 30 420 28S700 6 850 12s220 34 350 20v28z"/></svg>
+  <div class="in">
+    <div class="txt">
+      <div class="name"><img src="assets/icon-radio.webp" alt="" width="46" height="46">Sakura Radio</div>
+      <h2>When you want Japanese radio in the room</h2>
+      <p class="lead">A simple app for listening to radio stations from every region of Japan.</p>
+      <ul>
+        <li>Pick a region on the map of Japan and start listening.</li>
+        <li>Browse schedules and read program descriptions in translation.</li>
+        <li>Keep listening in the background, and set a sleep timer at night.</li>
+      </ul>
+      <div class="meta"><span>Coming soon</span><a href="https://rcasdzxc.github.io/sakura-radio/privacy.html">Privacy policy</a></div>
+      <p class="note">Radio content belongs to the respective broadcasters. This app is not affiliated with, or an official app of, any broadcast service.</p>
+    </div>
+    <div class="vis" aria-hidden="true">
+      <svg class="bloom" viewBox="-100 -100 200 200"><defs><path id="pt" d="M0-14C-34-34-40-70-17-92L0-78 17-92C40-70 34-34 0-14z"/></defs><g fill="#F6A9C0" stroke="#E57A9C" stroke-width="4" stroke-linejoin="round"><use href="#pt"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/></g><g stroke="#D0547C" stroke-width="4" stroke-linecap="round" fill="#D0547C"><g id="st"><path d="M0 0V-34"/><circle cy="-36" r="3.4"/></g><use href="#st" transform="rotate(72)"/><use href="#st" transform="rotate(144)"/><use href="#st" transform="rotate(216)"/><use href="#st" transform="rotate(288)"/><circle r="9"/></g></svg>
+      <div class="dial"><svg viewBox="0 0 470 104" preserveAspectRatio="none"><defs><pattern id="tk" width="10" height="104" patternUnits="userSpaceOnUse"><path d="M5 58v18" stroke="#E3A9BC" stroke-width="2"/></pattern><pattern id="tk5" width="100" height="104" patternUnits="userSpaceOnUse"><path d="M35 48v28" stroke="#A85A76" stroke-width="3"/></pattern></defs><path fill="url(#tk)" d="M0 0h470v104H0z"/><path fill="url(#tk5)" d="M0 0h470v104H0z"/><g fill="#8E4A63" font-size="17" font-weight="700" text-anchor="middle"><text x="35" y="36">76</text><text x="135" y="36">80</text><text x="235" y="36">84</text><text x="335" y="36">88</text><text x="435" y="36">92</text></g></svg><i></i></div>
+      <i class="petal" style="left:12%"></i><i class="petal" style="left:30%;animation-delay:-4s;animation-duration:16s"></i><i class="petal" style="left:52%;animation-delay:-8s;width:15px;height:15px"></i><i class="petal" style="left:68%;animation-delay:-2s;animation-duration:15s"></i><i class="petal" style="left:82%;animation-delay:-10s;width:24px;height:24px"></i><i class="petal" style="left:96%;animation-delay:-6s;animation-duration:17s"></i>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="base">
+  <svg class="edge" style="fill:var(--deep)" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C150 10 280 14 430 30s250 18 380 2S1070 8 1200 26v34z"/></svg>
+  <div class="in">
+    <div class="two">
+      <section id="windows">
+        <h2>We make Windows software, too</h2>
+        <p>Process Inspector Pro is a Windows tool for looking into running programs and tidying them up.</p>
+        <p><a href="https://rcasdzxc.github.io/mysticsoft/process-inspector-pro/">About Process Inspector Pro</a></p>
+      </section>
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Tell us what went wrong or what you would change. The app name and your phone model help us find it.</p>
+        <a class="mail" href="mailto:mysticadevapp@gmail.com">mysticadevapp@gmail.com</a>
+      </section>
+    </div>
+    <nav class="pol" style="font-weight:400" aria-label="Privacy">
+      <b>Privacy policies</b>
+      <a href="wifi-scan/privacy.html">Wi-Fi Scan</a>
+      <a href="battery-scan/privacy.html">Battery Scan</a>
+      <a href="storage-diary/privacy.html">Storage Diary</a>
+      <a href="https://rcasdzxc.github.io/sakura-radio/privacy.html">Sakura Radio</a>
+      <a href="https://rcasdzxc.github.io/mysticsoft/process-inspector-pro/privacy.html">Process Inspector Pro</a>
+    </nav>
+    <footer>© 2026 Mystic Soft</footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  var d=document,h=d.documentElement;h.classList.add('js');
+  // 화면에 들어온 지층만 움직이기
+  var ls=d.querySelectorAll('.layer');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{threshold:.22});
+    ls.forEach(function(x){io.observe(x)});
+  }else ls.forEach(function(x){x.classList.add('on')});
+
+  // 굴러 떨어지는 공
+  var pit=d.getElementById('pit'),els=[].slice.call(pit.children),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var W,H,P,E,B=[],raf=0,quiet=0,seen=true;
+  // 땅의 물결 높이 읽기
+  var edge=d.querySelector('#wifi .edge'),line=edge.querySelector('path'),len=line.getTotalLength(),F=[];
+  for(var f=0;f<=600;f++){var pt=line.getPointAtLength(len*f/600),k=Math.round(pt.x/12);if(pt.y<59&&(F[k]===undefined||pt.y<F[k]))F[k]=pt.y}
+  for(f=1;f<=100;f++)if(F[f]===undefined)F[f]=F[f-1];
+  function ground(x){return P-E+E*(F[Math.max(0,Math.min(100,Math.round(x/W*100)))]||20)/60+3}
+  function size(){
+    W=pit.clientWidth;P=pit.clientHeight;E=edge.getBoundingClientRect().height;H=P-E*.5;
+    var u=Math.max(33,Math.min(62,W*.047));
+    B.forEach(function(b){b.r=u*b.k;b.m=b.r*b.r;b.el.style.width=b.el.style.height=b.r*2+'px';b.x=Math.min(Math.max(b.x,b.r),W-b.r)});
+  }
+  els.forEach(function(el,i){
+    B.push({el:el,k:+el.dataset.r,x:0,y:0,vx:0,vy:0,a:0,app:el.tagName==='A'});
+  });
+  size();
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  B.forEach(function(b,i){
+    b.x=b.app?W*(.1+.16*i)+rnd()*20:W*(.05+.9*rnd());
+    b.y=-b.r-(b.app?i*95:200+rnd()*700);b.vx=(rnd()-.5)*3;
+  });
+  function step(){
+    var i,j,b,c,n,mv=0;
+    for(i=0;i<B.length;i++){b=B[i];if(b.hold)continue;b.vy+=.42;b.vx*=.994;b.x+=b.vx;b.y+=b.vy}
+    for(n=0;n<5;n++){
+      for(i=0;i<B.length;i++)for(j=i+1;j<B.length;j++){
+        b=B[i];c=B[j];var dx=c.x-b.x,dy=c.y-b.y,s=b.r+c.r,q=dx*dx+dy*dy;
+        if(q>=s*s||q===0)continue;
+        var l=Math.sqrt(q),nx=dx/l,ny=dy/l,o=(s-l)*.8,t=b.m+c.m,wb=b.hold?0:c.hold?1:c.m/t,wc=1-wb;
+        b.x-=nx*o*wb;b.y-=ny*o*wb;c.x+=nx*o*wc;c.y+=ny*o*wc;
+        var rv=(c.vx-b.vx)*nx+(c.vy-b.vy)*ny;
+        if(rv<0){var p=rv*(rv<-1.6?1.28:1);b.vx+=nx*p*wb;b.vy+=ny*p*wb;c.vx-=nx*p*wc;c.vy-=ny*p*wc}
+      }
+      for(i=0;i<B.length;i++){b=B[i];
+        var g=ground(b.x)-b.r;if(b.y>g){b.y=g;if(b.vy>0)b.vy*=b.vy>2?-.32:0;b.vx*=.985}
+        if(b.x<b.r){b.x=b.r;if(b.vx<0)b.vx*=-.4}
+        if(b.x>W-b.r){b.x=W-b.r;if(b.vx>0)b.vx*=-.4}
+      }
+    }
+    for(i=0;i<B.length;i++){b=B[i];b.a=(b.a+b.vx/b.r)*.965;mv=Math.max(mv,Math.abs(b.x-(b.px||0)),Math.abs(b.y-(b.py||0)));b.px=b.x;b.py=b.y}
+    return mv;
+  }
+  function draw(){B.forEach(function(b){b.el.style.transform='translate('+(b.x-b.r).toFixed(1)+'px,'+(b.y-b.r).toFixed(1)+'px) rotate('+b.a.toFixed(3)+'rad)'})}
+  var last=0,acc=0;
+  function loop(t){
+    var dt=Math.min(50,t-last||16);last=t;acc+=dt;var mv=0,ran=false;
+    while(acc>=16){mv=Math.max(mv,step());acc-=16;ran=true}
+    if(ran){draw();quiet=mv<.12?quiet+1:0}
+    raf=quiet>40||!seen?0:requestAnimationFrame(loop);
+  }
+  function wake(){quiet=0;if(still){for(var i=0;i<900;i++)step();draw()}else if(!raf&&seen){last=performance.now();raf=requestAnimationFrame(loop)}}
+  wake();
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen)wake()}).observe(pit);
+  var pw=innerWidth;addEventListener('resize',function(){if(innerWidth!==pw||Math.abs(pit.clientHeight-P)>90){pw=innerWidth;size();wake()}});
+
+  // 끌어서 던지기 (손가락으로는 누르기만)
+  if(!still)B.forEach(function(b){
+    var moved=0,ox,oy;
+    b.el.addEventListener('dragstart',function(e){e.preventDefault()});
+    b.el.addEventListener('pointerdown',function(e){
+      moved=0;if(e.pointerType!=='mouse'||e.button)return;
+      var r=pit.getBoundingClientRect();ox=e.clientX-r.left-b.x;oy=e.clientY-r.top-b.y;b.hold=true;b.vx=b.vy=0;b.el.setPointerCapture(e.pointerId);wake();
+    });
+    b.el.addEventListener('pointermove',function(e){
+      if(!b.hold)return;var r=pit.getBoundingClientRect(),x=e.clientX-r.left-ox,y=Math.min(e.clientY-r.top-oy,ground(b.x)-b.r);
+      moved+=Math.abs(x-b.x)+Math.abs(y-b.y);b.vx=Math.max(-22,Math.min(22,(x-b.x)*.7));b.vy=Math.max(-22,Math.min(22,(y-b.y)*.7));b.x=x;b.y=y;wake();
+    });
+    function up(){if(b.hold){b.hold=false;wake()}}
+    b.el.addEventListener('pointerup',up);b.el.addEventListener('pointercancel',up);
+    b.el.addEventListener('click',function(e){if(moved>8)e.preventDefault()});
+  });
+})();
+</script>
+</body>
+</html>
