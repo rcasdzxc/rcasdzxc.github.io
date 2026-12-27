@@ -76,7 +76,16 @@ h2{font-size:clamp(31px,4.1vw,52px);line-height:1.17;max-width:12em}
 .wifi{--c:var(--teal);--t:#052C28}
 .batt{--c:var(--blue);--t:#fff;--s:#E9ECF2}
 .stor{--c:var(--yellow);--t:#1E1905;--s:#1A170E}
+.offi{--c:var(--green);--t:#F3FAF6;--s:#10182c}
 .radio{--c:var(--pink);--t:#4A2131}
+
+.offi>.in{row-gap:0}.offi .txt{padding-bottom:64px}
+.fmt{grid-column:1/-1;order:3;padding:0 0 124px}
+.fmt h3{font:800 clamp(22px,2.2vw,28px)/1.2 Head,Body,sans-serif;letter-spacing:-.03em;word-spacing:.06em}
+.fmt dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:22px}
+.fmt dl div{padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 26%,transparent)}
+.fmt dt{font-weight:700}.fmt dd{font-size:15px;line-height:1.55}
+.fmt .lim{margin-top:20px;font-weight:600}
 
 /* 라디오 */
 .radio .vis{display:grid;place-items:center;align-content:center;gap:34px}
@@ -111,6 +120,7 @@ footer{margin-top:34px;font-size:14px;color:#A598BD}
   .phone.a{left:var(--pad)}.phone.b{right:var(--pad)}.flip .phone.a{right:var(--pad)}.flip .phone.b{left:var(--pad)}
   .phone{border-width:7px;border-radius:32px}
   .phone.a{top:44px}.phone.b{top:112px}
+  .offi .vis{order:4}.offi .txt{padding-bottom:48px}.fmt{padding-bottom:0}.fmt dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.fmt dl div{padding:10px 0}.fmt dt{font-size:15px;line-height:1.4}.fmt dd{font-size:13px;margin-top:2px}
   .radio .vis{min-height:440px;padding-bottom:70px}
   .two{grid-template-columns:1fr}
 }
@@ -131,13 +141,14 @@ footer{margin-top:34px;font-size:14px;color:#A598BD}
     </header>
     <div class="say">
       <h1>Apps that show you what’s inside your phone</h1>
-      <p>Wi-Fi, charging speed, storage: we make the invisible parts easy to see. We also make a radio app for your time off.</p>
+      <p>Wi-Fi, charging speed, storage: we make the invisible parts easy to see. We also make an office app for your documents and a radio app for your time off.</p>
     </div>
   </div>
   <div id="pit">
     <a class="ball" data-r="1.18" href="#wifi" aria-label="Wi-Fi Scan" style="background-image:url(assets/icon-wifi.webp)"></a>
     <a class="ball" data-r="1.1" href="#battery" aria-label="Battery Scan" style="background-image:url(assets/icon-battery.webp)"></a>
     <a class="ball" data-r="1.25" href="#storage" aria-label="Storage Diary" style="background-image:url(assets/icon-storage.webp)"></a>
+    <a class="ball" data-r="1.15" href="#office" aria-label="Mystic Office" style="background-image:url(assets/icon-office.webp)"></a>
     <a class="ball" data-r="1.05" href="#radio" aria-label="Sakura Radio" style="background-image:url(assets/icon-radio.webp)"></a>
     <i class="ball" data-r=".62" style="background:#FFCE3A"></i><i class="ball" data-r=".5" style="background:#12C2B0"></i><i class="ball" data-r=".72" style="background:#2F6BFF"></i><i class="ball" data-r=".44" style="background:#EE92B0"></i><i class="ball" data-r=".56" style="background:#6F4FD8"></i><i class="ball" data-r=".4" style="background:#17695B"></i><i class="ball" data-r=".5" style="background:#FFFFFF"></i><i class="ball" data-r=".36" style="background:#FFC62E"></i><i class="ball" data-r=".6" style="background:#F8D7E2"></i><i class="ball" data-r=".42" style="background:#2F6BFF"></i>
   </div>
@@ -207,7 +218,51 @@ footer{margin-top:34px;font-size:14px;color:#A598BD}
   </div>
 </section>
 
-<section class="layer radio flip" id="radio">
+<section class="layer offi flip" id="office">
+  <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V20C130 36 260 40 410 26S690 4 830 14s240 34 370 16v30z"/></svg>
+  <div class="in">
+    <div class="txt">
+      <div class="name"><img src="assets/icon-office.webp" alt="" width="46" height="46">Mystic Office</div>
+      <h2>When a file won’t open on your phone</h2>
+      <p class="lead">Open Word, Excel, PowerPoint, PDF, CAD drawings and many more files in one app.</p>
+      <ul>
+        <li>Sign PDFs, highlight, add text, and reorder or remove pages.</li>
+        <li>View-only files can be signed too, once you export them as PDF.</li>
+        <li>Changes are saved as a new file, so the original stays the same.</li>
+        <li>Ads appear only on the home screen, never while you read or edit.</li>
+      </ul>
+      <div class="meta"><span>Coming soon</span><a href="mystic-office/privacy.html">Privacy policy</a></div>
+    </div>
+    <div class="vis"><div class="clip">
+      <div class="phone a"><img src="assets/office-1-en.webp" width="392" height="778" loading="lazy" alt="Example of the document list screen"></div>
+      <div class="phone b" style="--s:#fff"><img src="assets/office-2-en.webp" width="378" height="770" loading="lazy" alt="Example of signing a form"></div>
+    </div></div>
+    <div class="fmt">
+      <h3>File types it opens</h3>
+      <dl>
+        <div><dt>Word</dt><dd>docx, docm, dotx, dotm, doc, dot, rtf</dd></div>
+        <div><dt>Excel</dt><dd>xlsx, xlsm, xlsb, xltx, xltm, xls, xlt, csv, tsv</dd></div>
+        <div><dt>PowerPoint</dt><dd>pptx, pptm, ppsx, ppsm, potx, potm, ppt, pps, pot</dd></div>
+        <div><dt>PDF</dt><dd>pdf</dd></div>
+        <div><dt>CAD drawings</dt><dd>dwg (R10 to 2018 format), dxf</dd></div>
+        <div><dt>Text, web and images</dt><dd>txt, md, html, mht, mhtml, xps, oxps, tif, tiff, svg, svgz</dd></div>
+        <div><dt>E-books and help files</dt><dd>epub, mobi, azw, azw3, fb2, cbz, chm</dd></div>
+        <div><dt>Apple iWork</dt><dd>pages, numbers, key</dd></div>
+        <div><dt>OpenDocument</dt><dd>odt, ott, fodt, ods, ots, fods, odp, otp, fodp, odg, sxw, sxc, sxi</dd></div>
+        <div><dt>Mail, calendar, contacts</dt><dd>eml, emlx, msg, ics, vcf</dd></div>
+        <div><dt>Visio and Publisher</dt><dd>vsdx, vsdm, vstx, vstm, vsd, vst, vdx, vtx, pub</dd></div>
+        <div><dt>Archives</dt><dd>documents inside a zip</dd></div>
+        <div><dt>Older programs</dt><dd>WordPerfect (wpd, wp5), Lotus 1-2-3 (wks, wk1, wk3, wk4, 123), Quattro Pro (wq1, wq2, wb1, wb2, wb3), Write (wri)</dd></div>
+        <div><dt>WPS and Hancom Office</dt><dd>wps, et, dps, cell, show</dd></div>
+        <div><dt>HWP (Korean documents)</dt><dd>hwp, hwpx, hwt, hwtx, hml, HWP 3.0</dd></div>
+      </dl>
+      <p class="lim">You can edit PDF, hwp and hwpx files. All other types are view-only.</p>
+      <p class="note">This product was developed with reference to the publicly available HWP document file (.hwp) specification by Hancom Inc. This app is not made or endorsed by Hancom, Microsoft, Adobe, Apple, Autodesk or Kingsoft. Product names are trademarks of their respective owners.</p>
+    </div>
+  </div>
+</section>
+
+<section class="layer radio" id="radio">
   <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V12c150-8 260 30 420 28S700 6 850 12s220 34 350 20v28z"/></svg>
   <div class="in">
     <div class="txt">
@@ -252,6 +307,7 @@ footer{margin-top:34px;font-size:14px;color:#A598BD}
       <a href="wifi-scan/privacy.html">Wi-Fi Scan</a>
       <a href="battery-scan/privacy.html">Battery Scan</a>
       <a href="storage-diary/privacy.html">Storage Diary</a>
+      <a href="mystic-office/privacy.html">Mystic Office</a>
       <a href="https://rcasdzxc.github.io/sakura-radio/privacy.html">Sakura Radio</a>
       <a href="https://rcasdzxc.github.io/mysticsoft/process-inspector-pro/privacy.html">Process Inspector Pro</a>
     </nav>
@@ -288,7 +344,7 @@ footer{margin-top:34px;font-size:14px;color:#A598BD}
   size();
   var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
   B.forEach(function(b,i){
-    b.x=b.app?W*(.1+.16*i)+rnd()*20:W*(.05+.9*rnd());
+    b.x=b.app?W*(.1+.15*i)+rnd()*20:W*(.05+.9*rnd());
     b.y=-b.r-(b.app?i*95:200+rnd()*700);b.vx=(rnd()-.5)*3;
   });
   function step(){
